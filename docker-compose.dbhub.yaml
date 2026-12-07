@@ -2,7 +2,7 @@
 
 services:
   dbhub:
-    image: bytebase/dbhub:latest
+    image: bytebase/dbhub:2.1.0
     container_name: "ddev-${DDEV_SITENAME}-dbhub"
     labels:
       com.ddev.site-name: ${DDEV_SITENAME}
@@ -12,6 +12,7 @@ services:
     environment:
       - DBHUB_LOG_LEVEL=info
       - VIRTUAL_HOST=dbhub.${DDEV_SITENAME}.${DDEV_TLD}
+      - DBHUB_ALLOWED_HOSTS=dbhub.${DDEV_SITENAME}.${DDEV_TLD}
       - HTTP_EXPOSE=80:22222
       - HTTPS_EXPOSE=443:22222
     command:
